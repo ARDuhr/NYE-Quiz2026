@@ -1,6 +1,6 @@
 // Presenter screen (laptop → TV/projector). Renders server state; never shows
 // an answer before the server sends it (on reveal).
-import { connect, send, serverNow, timeLeft, fmtTime, fmtPts, totals, ranking, esc, pad2, categoryOf, reducedMotion, mountSlide } from './common.js';
+import { connect, send, serverNow, timeLeft, fmtTime, fmtPts, fmtDelta, totals, ranking, esc, pad2, categoryOf, reducedMotion, mountSlide } from './common.js';
 import { questionVisual, textOnly, answerHtml } from './render.js';
 import * as fx from './effects.js';
 import { unlock, audioReady, chime, fanfare, tick as tickSound } from './sound.js';
@@ -199,12 +199,16 @@ function buildQuestion(el, p) {
   const q = quiz.questions[s.qIndex];
   const visual = questionVisual(q, { screen: true });
   const hasImage = visual.includes('slide-box');
+  // "Zum Vergleich: …" goes on its own, smaller grey line.
+  const [main, note] = splitComparison(q.question);
   const onlyText = textOnly(q);
   el.innerHTML = `
     ${header(s, qLabel(s))}
     <h2 class="title">${esc(q.title)}</h2>
     <div class="qbody ${hasImage ? 'has-image' : ''} ${onlyText ? 'text-only' : ''}">
-      <p class="qtext">${esc(q.question)}</p>
+      <p class="qtext">${esc(main)}</p>
+      ${note ? `<p class="qnote">${esc(note)}</p>` : ''}
+      ${q.printSheet ? '<div class="sticker">✍️ Antwort auf gesondertem Handout abgeben!</div>' : ''}
       <div class="qvis">${visual}</div>
     </div>
     <div class="strip"></div>`;
@@ -249,6 +253,11 @@ function buildQuestion(el, p) {
     refresh() { tick(); },
     tick,
   };
+}
+
+function splitComparison(text) {
+  const i = text.search(/\bZum Vergleich\b/);
+  return i > 0 ? [text.slice(0, i).trim(), text.slice(i).trim()] : [text, ''];
 }
 
 /** Shrink a body's font-size until its content fits (no scrolling, ever). */
@@ -347,8 +356,9 @@ function buildScoreboard(el, p) {
       if (deltas) {
         const d = $('.sb-delta', row);
         const v = deltas[t.id];
-        d.textContent = v == null ? '–' : `+${fmtPts(v)}`;
+        d.textContent = fmtDelta(v);
         d.classList.toggle('zero', !v);
+        d.classList.toggle('neg', v < 0);
         d.classList.toggle('show', showDelta);
       }
     });
@@ -387,7 +397,7 @@ function countTo(el, from, to) {
     const k = Math.min(1, (now - t0) / dur);
     const e = 1 - Math.pow(1 - k, 3);
     const v = from + (to - from) * e;
-    el.textContent = fmtPts(k < 1 ? Math.round(v * 2) / 2 : to);
+    el.textContent = fmtPts(k < 1 ? Math.round(v) : to);
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);

@@ -123,8 +123,8 @@
     },
     {
       "id": "12", "category": "wirtschaft", "title": "Wirtschaftswachstum", "type": "number",
-      "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet?",
-      "screenVisual": { "kind": "none" },
+      "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet? Zum Vergleich: Frankreich erwirtschaftete ein BIP-Wachstum von +0,2 %, Deutschland von +1 %.",
+      "questionVisual": { "kind": "compare", "items": [["Frankreich", "+0,2 %"], ["Deutschland", "+1 %"], ["Schweiz", "?"]] },
       "answer": {
         "value": "1,8 %", "caption": "BIP-Wachstum 2026, bereinigt um Sportveranstaltungen (unbereinigt: 2,2 %)",
         "info": "Quelle: KOF Konjunkturforschungsstelle, 16.12.2026."

@@ -198,3 +198,5 @@ ul.sum-list { list-style: none; padding: 0; }
 .midnight-card { border-left: 4px solid var(--accent); }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 .stack .btn { width: 100%; }
+
+.quick button.neg:not(.on) { color: var(--muted); }

@@ -1,5 +1,5 @@
 // Moderator view (iPhone). Sends actions; the server owns the state.
-import { connect, send, serverNow, timeLeft, fmtTime, fmtPts, totals, ranking, esc, pad2, PHASE_LABEL, categoryOf } from './common.js';
+import { connect, send, serverNow, timeLeft, fmtTime, fmtPts, fmtDelta, totals, ranking, esc, pad2, PHASE_LABEL, categoryOf } from './common.js';
 import { answerSummary } from './render.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -224,8 +224,7 @@ function scoreRows(q) {
   const s = P.state;
   const byTeam = s.scores[q.id] || {};
   const tot = totals(s);
-  const max = q.maxPoints ?? 1;
-  const quick = [0, 0.5, 1, 2, ...(max > 2 ? [max] : [])];
+  const quick = [-1, 0, 1, 2];
   return `<div class="scores" data-qid="${esc(q.id)}">${s.teams.map((t) => {
     const v = byTeam[t.id];
     return `<div class="srow ${v == null ? 'unset' : ''}" data-team="${t.id}" style="--c:${t.color}">
@@ -238,8 +237,7 @@ function scoreRows(q) {
           <button type="button" data-delta="1" aria-label="plus 1">+</button>
         </div>
       </div>
-      <div class="quick">${quick.map((x) => `<button type="button" data-set="${x}" class="${v === x ? 'on' : ''}">${x === max && max > 2 ? `${fmtPts(x)} max` : fmtPts(x)}</button>`).join('')}
-        <button type="button" data-delta="0.5">+½</button></div>
+      <div class="quick">${quick.map((x) => `<button type="button" data-set="${x}" class="${v === x ? 'on' : ''} ${x < 0 ? 'neg' : ''}">${fmtPts(x)}</button>`).join('')}</div>
     </div>`;
   }).join('')}</div>`;
 }
@@ -250,7 +248,7 @@ function rankingHtml(q) {
   const d = q ? s.scores[q.id] || {} : {};
   return `<ol class="rank-list">${r.map((t) => `<li><span class="r num">${t.rank}.</span><i class="dot" style="--c:${t.color}"></i>
     <span class="n">${t.emoji ? esc(t.emoji) + '&ensp;' : ''}${esc(t.name)}</span>
-    ${q ? `<span class="d num">${d[t.id] != null ? '+' + fmtPts(d[t.id]) : ''}</span>` : ''}
+    ${q ? `<span class="d num">${d[t.id] != null ? fmtDelta(d[t.id]) : ''}</span>` : ''}
     <span class="p num">${fmtPts(t.total)}</span></li>`).join('')}</ol>`;
 }
 
@@ -367,7 +365,7 @@ async function onClick(e) {
     const teamId = b.closest('[data-team]').dataset.team;
     const cur = currentScore(qid, teamId);
     if (b.dataset.set != null) return setScore(qid, teamId, Number(b.dataset.set));
-    if (b.dataset.delta != null) return setScore(qid, teamId, Math.max(0, (cur ?? 0) + Number(b.dataset.delta)));
+    if (b.dataset.delta != null) return setScore(qid, teamId, (cur ?? 0) + Number(b.dataset.delta));
     return;
   }
 

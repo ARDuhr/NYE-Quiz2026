@@ -86,6 +86,12 @@ export function fmtPts(v) {
   return (neg ? '−' : '') + s;
 }
 
+/** Points for one question with sign: +2, −1, ±0. */
+export function fmtDelta(v) {
+  if (v == null) return '–';
+  return v > 0 ? `+${fmtPts(v)}` : v < 0 ? fmtPts(v) : '±0';
+}
+
 // Sum of points per team. `upTo` (question index, with `quiz`) limits the sum to
 // questions 1..upTo, so "Punktestand nach Frage 3" never includes later questions.
 export function totals(state, { exclude, upTo, quiz } = {}) {

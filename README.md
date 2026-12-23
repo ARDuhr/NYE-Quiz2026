@@ -53,7 +53,7 @@ Vorbereitung → (Kategorie) → Frage → Countdown → Zeit ist um → Punkte 
 - Der große rote Knopf unten am Handy macht immer den nächsten sinnvollen Schritt.
 - **‹ Zurück** geht einen Schritt zurück (Punkte bleiben erhalten).
 - **Countdown**: Pause/Weiter, +30 s, „Zeit beenden“. Die Uhr läuft auf dem Server – Laptop und Handy sind synchron.
-- **Punkte vergeben**: pro Team − / + (ganze Punkte), Schnellwahl 0 / ½ / 1 / 2 / max und „+½“ für halbe Punkte.
+- **Punkte vergeben**: pro Team Schnellwahl −1 / 0 / 1 / 2, mit − / + beliebig mehr oder weniger (nur ganze Punkte, Minuspunkte erlaubt).
   Die Lösung und der Bewertungshinweis stehen als Spickzettel darüber. Die Präsentation zeigt dabei nur
   „Punkte werden vergeben …“. Die Lösung erscheint erst nach dem Tippen auf **Lösung zeigen**.
 - **Menü**: zu jeder Frage springen, **Punkte** einer früheren Frage korrigieren (die Präsentation bleibt, wo sie ist;
@@ -120,7 +120,7 @@ Pro Frage:
 | `answer` | Lösung: `value` + `caption` (+ `split`: `[Name, Wert, Anzeige]`), oder `kind: "table" / "list" / "image"` |
 | `answer.info` | optional: zusätzlicher Hintergrundtext unter der Lösung |
 | `maxPoints`, `scoringHint` | nur fürs Handy (Spickzettel, „max“-Knopf) – nicht erzwungen |
-| `printSheet` | `true` → erscheint in der Druckansicht |
+| `printSheet` | `true` → erscheint in der Druckansicht; die Präsentation zeigt dazu den Sticker „Antwort auf gesondertem Handout abgeben!“ |
 | `countdownSeconds` | optional: eigene Countdown-Länge für diese Frage |
 
 Neue Kategorie: in `categories` ergänzen. Vor der ersten Frage einer neuen Kategorie erscheint automatisch die Titelkarte.
