@@ -327,7 +327,8 @@ function menuHtml(s) {
     <div class="card"><h3>Verbindung</h3>
       <div class="info-line">Moderator-PIN: <b class="num">${esc(pin)}</b></div>
       <div class="info-line">Bildschirm bleibt an: <b>${wakeLock ? 'ja' : wakeLockSupported() ? 'wird beim nächsten Tippen aktiviert' : 'nicht verfügbar (Automatische Sperre am iPhone auf „Nie“ stellen)'}</b></div>
-      <div class="info-line">Antwortblätter drucken: am Laptop <b>/print</b> öffnen</div></div>
+      <div class="info-line">Antwortblätter drucken: am Laptop <b>/print</b> öffnen</div>
+      <div class="info-line">Spickzettel mit allen Lösungen: <a href="/spick" target="_blank">/spick</a> (am Laptop drucken)</div></div>
     ${P.dev ? `<div class="card"><h3>Demo (npm run dev)</h3>
       <div class="row" style="margin-bottom:8px"><button class="btn" data-act="demo">Demo-Teams + Punkte laden</button></div>
       <div class="muted" style="font-size:14px;margin-bottom:8px">Frage ${pad2(s.qIndex + 1)} in Zustand:</div>

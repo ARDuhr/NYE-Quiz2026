@@ -99,10 +99,25 @@ const page = (file) => (req, res) => res.sendFile(path.join(ROOT, 'public', file
 app.get(['/', '/present'], page('present.html'));
 app.get('/mod', page('mod.html'));
 app.get('/print', page('print.html'));
+app.get('/spick', page('spick.html'));
 app.use(express.static(path.join(ROOT, 'public'), { index: false }));
 
 app.get('/api/quiz', (req, res) => res.json(publicQuiz(quiz)));
 app.get('/api/teams', (req, res) => res.json(store.state.teams.map(({ name, emoji }) => ({ name, emoji }))));
+
+// Moderator cheat sheet: contains the answers, so only for this computer or with the PIN.
+app.get('/api/spick', (req, res) => {
+  if (!isLocal(req.socket.remoteAddress) && String(req.query.pin || '') !== PIN) return res.status(403).json({ error: 'pin' });
+  res.json({
+    title: quiz.title,
+    subtitle: quiz.subtitle,
+    categories: quiz.categories,
+    questions: quiz.questions.map((q) => ({
+      id: q.id, category: q.category, title: q.title, short: q.short || q.question,
+      answer: q.answer?.short || q.answer?.value || '', maxPoints: q.maxPoints, scoringHint: q.scoringHint, printSheet: !!q.printSheet,
+    })),
+  });
+});
 
 // QR code + LAN info only for the computer the server runs on.
 app.get('/api/qr.svg', async (req, res) => {
@@ -204,6 +219,7 @@ server.listen(PORT, '0.0.0.0', async () => {
   for (const a of lanAddresses().slice(1)) console.log(`    andere Adresse (${a.name}):        ${modUrl(a.address)}`);
   if (DEV) console.log(`  Demo:                            http://localhost:${PORT}/mod?demo=1`);
   console.log(`  Antwortblätter drucken:          http://localhost:${PORT}/print`);
+  console.log(`  Spickzettel Moderator:           http://localhost:${PORT}/spick`);
   console.log(line);
   try { console.log(await QRCode.toString(modUrl(host), { type: 'terminal', small: true })); } catch { /* ignore */ }
 });

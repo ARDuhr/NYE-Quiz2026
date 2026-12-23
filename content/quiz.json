@@ -10,44 +10,50 @@
   "questions": [
     {
       "id": "01", "category": "kultur", "title": "Landessprachen", "type": "number",
+      "short": "Anteil Bevölkerung mit Deutsch als Hauptsprache?",
       "question": "Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch. Welcher Anteil der Schweizer Bevölkerung gibt Deutsch als Hauptsprache an?",
       "questionVisual": { "kind": "chips", "items": ["Deutsch", "Französisch", "Italienisch", "Rätoromanisch"], "placeholder": "? %", "highlight": ["Deutsch"] },
-      "answer": { "value": "61 %", "caption": "der Bevölkerung geben Deutsch als Hauptsprache an" },
+      "answer": { "short": "61 %", "value": "61 %", "caption": "der Bevölkerung geben Deutsch als Hauptsprache an" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
       "id": "02", "category": "kultur", "title": "Kantone", "type": "number",
+      "short": "Wie viele Kantone hat die Schweiz?",
       "question": "Wie viele Kantone hat die Schweiz?",
-      "answer": { "value": "26", "caption": "Kantone" },
+      "answer": { "short": "26", "value": "26", "caption": "Kantone" },
       "maxPoints": 1, "scoringHint": "1 Punkt für 26."
     },
     {
       "id": "03", "category": "kultur", "title": "Wo kommt der Gruyère her?", "type": "image", "printSheet": true,
+      "short": "Wo liegt Gruyère? Auf der Karte einzeichnen",
       "question": "Zeichnet auf der Karte ein, woher Gruyère kommt.",
       "questionImage": "slides/q11-quiz.png",
       "screenVisual": { "kind": "none" },
-      "answer": { "kind": "image", "image": "slides/q11-loesung.png" },
+      "answer": { "short": "Greyerzerland im Kanton Freiburg, Westschweiz (nordöstlich des Genfersees)", "kind": "image", "image": "slides/q11-loesung.png" },
       "maxPoints": 1, "scoringHint": "1 Punkt für die richtige Region."
     },
     {
       "id": "04", "category": "kultur", "title": "Käsekonsum", "type": "number",
+      "short": "Käsekonsum pro Kopf und Jahr in der Schweiz? (FR 27,4 kg, DE 25,4 kg)",
       "question": "Wie viel Käse wird jährlich pro Kopf in der Schweiz konsumiert? Zum Vergleich: In Frankreich sind es 27,4 kg, in Deutschland 25,4 kg.",
       "questionVisual": { "kind": "compare", "items": [["Frankreich", "27,4 kg"], ["Deutschland", "25,4 kg"], ["Schweiz", "?"]] },
-      "answer": { "value": "23,7 kg", "caption": "Käse pro Kopf und Jahr in der Schweiz (2025)" },
+      "answer": { "short": "23,7 kg (2025)", "value": "23,7 kg", "caption": "Käse pro Kopf und Jahr in der Schweiz (2025)" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
       "id": "05", "category": "kultur", "title": "Schweizerdeutsch", "type": "number",
+      "short": "Was bedeutet „Poschtiwägeli“?",
       "question": "Was bedeutet das schweizerdeutsche Wort «Poschtiwägeli»?",
       "questionVisual": { "kind": "word", "text": "Poschtiwägeli" },
-      "answer": { "value": "Einkaufswagen", "caption": "«Poschtiwägeli» heißt Einkaufswagen" },
+      "answer": { "short": "Einkaufswagen", "value": "Einkaufswagen", "caption": "«Poschtiwägeli» heißt Einkaufswagen" },
       "maxPoints": 1, "scoringHint": "1 Punkt für „Einkaufswagen“."
     },
     {
       "id": "06", "category": "kultur", "title": "Olympia Paris 2024", "type": "number",
+      "short": "Olympia-Medaillen der Schweiz in Paris 2024? (FR 64, DE 33)",
       "question": "Wie viele Medaillen hat die Schweiz bei der Sommerolympiade in Paris (2024) gewonnen? Zum Vergleich: Frankreich hat 64 Medaillen gewonnen, Deutschland 33.",
       "questionVisual": { "kind": "compare", "items": [["Frankreich", "64"], ["Deutschland", "33"], ["Schweiz", "?"]] },
-      "answer": {
+      "answer": { "short": "8 (1 × Gold, 2 × Silber, 5 × Bronze)",
         "value": "8", "caption": "Medaillen für die Schweiz in Paris 2024",
         "info": "1 × Gold (Kleinkaliberschießen), 2 × Silber (Triathlon, Reiten), 5 × Bronze (Luftgewehrschießen, Schwimmen, Rudern, BMX-Rennen, Beachvolleyball)."
       },
@@ -55,16 +61,18 @@
     },
     {
       "id": "07", "category": "politik", "title": "Nächste Wahlen", "type": "number",
+      "short": "Wann sind die nächsten eidgenössischen Wahlen?",
       "question": "Wann wird in der Schweiz das nächste Mal gewählt?",
-      "answer": { "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
-      "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum, ½ für den richtigen Monat."
+      "answer": { "short": "24. Oktober 2027", "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
+      "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum (oder den richtigen Monat)."
     },
     {
       "id": "08", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
+      "short": "Parteien den Farben im Diagramm zuordnen",
       "question": "Ordnet die Parteien den Ergebnissen der Nationalratswahlen zu.",
       "questionImage": "slides/q07-quiz.png",
       "screenVisual": { "kind": "chips", "items": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)"] },
-      "answer": {
+      "answer": { "short": "Von unten nach oben: SVP, SP, FDP, Mitte, GPS, GLP, Sonstige (oben, schwarz). 2023: SVP 27,9 %, SP 18,3 %, FDP 14,3 %, Mitte 14,1 %, GPS 9,8 %, GLP 7,6 %",
         "kind": "image", "image": "slides/q07-loesung.png",
         "legend": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)", "Sonstige"]
       },
@@ -72,15 +80,17 @@
     },
     {
       "id": "09", "category": "politik", "title": "Direkte Demokratie", "type": "number",
+      "short": "Anzahl eidgenössischer Vorlagen 2026?",
       "question": "Als Beispiel für direkte Demokratie stimmt die Bevölkerung zu zahlreichen Themen ab. Über wie viele eidgenössische Vorlagen stimmte die Schweiz 2026 ab?",
-      "answer": { "value": "12", "caption": "eidgenössische Vorlagen im Jahr 2026" },
+      "answer": { "short": "12", "value": "12", "caption": "eidgenössische Vorlagen im Jahr 2026" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
       "id": "10", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
+      "short": "Ein Thema der Volksabstimmung am 28.2.2027?",
       "question": "Bei der nächsten eidgenössischen Volksabstimmung am Sonntag, 28. Februar 2027, stehen 5 Themen zur Abstimmung. Nennt eines.",
       "questionVisual": { "kind": "placeholders", "count": 5 },
-      "answer": {
+      "answer": { "short": "Stopfleber-Importverbot · Kernenergiegesetz (neue AKW) · Demokratie-Initiative (Einbürgerung nach 5 J.) · Freihandel Malaysia · Mindestlohn",
         "kind": "list",
         "items": [
           { "title": "Stopfleber", "text": "Importverbot für Stopfleber" },
@@ -94,6 +104,7 @@
     },
     {
       "id": "11", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
+      "short": "Vier Vorlagen: echt/erfunden, angenommen/abgelehnt, Jahr",
       "question": "Welche der vier eidgenössischen Vorlagen wurden angenommen, welche abgelehnt, und welche ist frei erfunden? Extrapunkte gibt es für das richtige Jahr.",
       "screenVisual": {
         "kind": "explain",
@@ -109,7 +120,7 @@
         "columns": ["Vorlage", "Echt oder erfunden?", "Jahr", "Angenommen oder abgelehnt?"],
         "rows": [["Hornkuh-Initiative", "", "", ""], ["Einheitliches WC-Papier", "", "", ""], ["Schweiz ohne Armee", "", "", ""], ["Absinthverbot", "", "", ""]]
       },
-      "answer": {
+      "answer": { "short": "Hornkuh: echt, 2018, abgelehnt · WC-Papier: erfunden · Schweiz ohne Armee: echt, 1989, abgelehnt · Absinthverbot: echt, 1908, angenommen",
         "kind": "table",
         "columns": ["Vorlage", "Echt?", "Jahr", "Ergebnis", "Hintergrund"],
         "rows": [
@@ -123,9 +134,10 @@
     },
     {
       "id": "12", "category": "wirtschaft", "title": "Wirtschaftswachstum", "type": "number",
+      "short": "BIP-Wachstum der Schweiz 2026? (FR +0,2 %, DE +1 %)",
       "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet? Zum Vergleich: Frankreich erwirtschaftete ein BIP-Wachstum von +0,2 %, Deutschland von +1 %.",
       "questionVisual": { "kind": "compare", "items": [["Frankreich", "+0,2 %"], ["Deutschland", "+1 %"], ["Schweiz", "?"]] },
-      "answer": {
+      "answer": { "short": "1,8 % bereinigt um Sportveranstaltungen (2,2 % unbereinigt)",
         "value": "1,8 %", "caption": "BIP-Wachstum 2026, bereinigt um Sportveranstaltungen (unbereinigt: 2,2 %)",
         "info": "Quelle: KOF Konjunkturforschungsstelle, 16.12.2026."
       },
@@ -133,23 +145,26 @@
     },
     {
       "id": "13", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
+      "short": "Anteil der Landwirtschaft am Schweizer BIP?",
       "question": "Welcher Anteil des Schweizer BIP kommt aus der Landwirtschaft?",
-      "answer": { "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
+      "answer": { "short": "0,7 %", "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
       "id": "14", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
+      "short": "Top 5 Schweizer Unternehmen nach Marktwert, in Reihenfolge",
       "question": "Welche sind die 5 größten öffentlich gehandelten Unternehmen der Schweiz (nach Marktkapitalisierung)?",
       "questionImage": "slides/q09-quiz.png",
       "screenVisual": { "kind": "none" },
-      "answer": { "kind": "image", "image": "slides/q09-loesung.png" },
+      "answer": { "short": "1. Roche · 2. Novartis · 3. Nestlé · 4. ABB · 5. UBS", "kind": "image", "image": "slides/q09-loesung.png" },
       "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen, 1 Extrapunkt für die komplett richtige Reihenfolge (Roche, Novartis, Nestlé, ABB, UBS)."
     },
     {
       "id": "15", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
+      "short": "Umsatz Migros 2025? (Coop 35 Mrd. CHF)",
       "question": "Coop ist der führende Lebensmittelhändler der Schweiz und erwirtschaftete 2025 einen Umsatz von 35 Mrd. CHF. Wie viel Umsatz machte Migros, die Nummer zwei, im selben Jahr?",
       "questionVisual": { "kind": "compare", "items": [["Coop", "35 Mrd. CHF"], ["Migros", "?"]] },
-      "answer": { "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
+      "answer": { "short": "32 Mrd. CHF", "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     }
   ]

@@ -122,6 +122,7 @@ Pro Frage:
 | `maxPoints`, `scoringHint` | nur fürs Handy (Spickzettel, „max“-Knopf) – nicht erzwungen |
 | `printSheet` | `true` → erscheint in der Druckansicht; die Präsentation zeigt dazu den Sticker „Antwort auf gesondertem Handout abgeben!“ |
 | `countdownSeconds` | optional: eigene Countdown-Länge für diese Frage |
+| `short`, `answer.short` | Kurzform von Frage und Lösung für den Spickzettel `/spick` |
 
 Neue Kategorie: in `categories` ergänzen. Vor der ersten Frage einer neuen Kategorie erscheint automatisch die Titelkarte.
 
@@ -148,6 +149,13 @@ Neu exportieren:
 
 `http://localhost:3000/print` – eine A4-Seite (quer) pro Frage mit `"printSheet": true` (Tabelle, Grafik, Karte),
 mit Zeile für den Teamnamen. Mit „Eine Seite pro Team“ werden die Teamnamen gleich eingetragen.
+
+## Spickzettel für den Moderator
+
+`http://localhost:3000/spick` – eine A4-Seite (hoch) mit allen Fragen in Kurzform und den Lösungen, nach Kategorien,
+mit Handout-Markierung und Maximalpunkten. „Wertungshinweise anzeigen“ blendet zusätzlich die Bewertungsvorschläge ein
+(dann ggf. zwei Seiten). Die Texte kommen aus `quiz.json`: `short` (Kurzform der Frage) und `answer.short` (Lösung in
+einer Zeile). Die Seite enthält die Lösungen und ist deshalb nur am Laptop oder mit `?pin=…` abrufbar.
 
 ## Testmodus
 
