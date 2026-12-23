@@ -1,0 +1,122 @@
+{
+  "title": "NYE Quiz",
+  "subtitle": "Silvester 2026",
+  "defaultCountdownSeconds": 60,
+  "categories": [
+    { "id": "politik", "title": "Politik und Gesellschaft", "subtitle": "Fragen 1 bis 7" },
+    { "id": "wirtschaft", "title": "Wirtschaft", "subtitle": "Fragen 8 bis 10" },
+    { "id": "kultur", "title": "Kultur und Kulinarik", "subtitle": "Frage 11" }
+  ],
+  "questions": [
+    {
+      "id": "01", "category": "politik", "title": "Kantone", "type": "number",
+      "question": "Wie viele Kantone hat die Schweiz?",
+      "answer": { "value": "26", "caption": "Kantone" },
+      "maxPoints": 1, "scoringHint": "1 Punkt für 26."
+    },
+    {
+      "id": "02", "category": "politik", "title": "Landessprachen", "type": "number",
+      "question": "Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch. Welcher Anteil der Schweizer Bevölkerung gibt Deutsch als Hauptsprache an?",
+      "questionVisual": { "kind": "chips", "items": ["Deutsch", "Französisch", "Italienisch", "Rätoromanisch"], "placeholder": "? %", "highlight": ["Deutsch"] },
+      "answer": { "value": "61 %", "caption": "der Bevölkerung geben Deutsch als Hauptsprache an" },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "03", "category": "politik", "title": "Direkte Demokratie", "type": "number",
+      "question": "Als Beispiel für direkte Demokratie stimmt die Bevölkerung zu zahlreichen Themen ab. Über wie viele eidgenössische Vorlagen stimmte die Schweiz 2026 ab?",
+      "answer": { "value": "12", "caption": "eidgenössische Vorlagen im Jahr 2026" },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "04", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
+      "question": "Welche der vier eidgenössischen Vorlagen wurden angenommen, welche abgelehnt, und welche ist frei erfunden? Extrapunkte gibt es für das richtige Jahr.",
+      "screenVisual": {
+        "kind": "explain",
+        "items": [
+          { "title": "Hornkuh-Initiative", "text": "Bauern sollen Beiträge erhalten, wenn sie ihren Kühen und Ziegen die Hörner lassen." },
+          { "title": "Einheitliches WC-Papier", "text": "Das Format von WC-Papier soll in der gesamten Schweiz auf das Format von 11 × 11 cm («Schweizer Quadrat») genormt werden." },
+          { "title": "Schweiz ohne Armee", "text": "Die Schweizer Armee soll abgeschafft werden." },
+          { "title": "Absinthverbot", "text": "Herstellung und Verkauf von Absinth sollen verboten werden." }
+        ]
+      },
+      "questionVisual": {
+        "kind": "table",
+        "columns": ["Vorlage", "Echt oder erfunden?", "Jahr", "Angenommen oder abgelehnt?"],
+        "rows": [["Hornkuh-Initiative", "", "", ""], ["Einheitliches WC-Papier", "", "", ""], ["Schweiz ohne Armee", "", "", ""], ["Absinthverbot", "", "", ""]]
+      },
+      "answer": {
+        "kind": "table",
+        "columns": ["Vorlage", "Echt?", "Jahr", "Ergebnis", "Hintergrund"],
+        "rows": [
+          ["Hornkuh-Initiative", "Echt", "2018", "Abgelehnt (ca. 55 % Nein)", "Landwirte sollten Beiträge dafür erhalten, dass sie ihren Kühen und Ziegen die Hörner lassen."],
+          ["Einheitliches Schweizer WC-Papier", "Erfunden", "–", "–", "Frei erfunden."],
+          ["Schweiz ohne Armee", "Echt", "1989", "Abgelehnt (ca. 65 % Nein)", "Die Armeeabschaffungs-Initiative erhielt rund 35,6 % Ja. Das galt damals als Schock, weil so viele eine Idee unterstützten, die vorher als undenkbar galt."],
+          ["Absinthverbot", "Echt", "1908", "Angenommen (ca. 64 % Ja)", "Das Volk stimmte dem Verbot des Getränks zu. Es galt bis 2005, als das Parlament es aufhob."]
+        ]
+      },
+      "maxPoints": 8, "scoringHint": "Vorschlag: 1 Punkt je richtig echt/erfunden + angenommen/abgelehnt, Extrapunkt je richtiges Jahr."
+    },
+    {
+      "id": "05", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
+      "question": "Bei der nächsten eidgenössischen Volksabstimmung am Sonntag, 28. Februar 2027, stehen 5 Themen zur Abstimmung. Nennt eines.",
+      "questionVisual": { "kind": "placeholders", "count": 5 },
+      "answer": {
+        "kind": "list",
+        "items": [
+          { "title": "Stopfleber", "text": "Importverbot für Stopfleber" },
+          { "title": "Kernenergiegesetz", "text": "Änderung des Kernenergiegesetzes: Aufhebung des Verbots, neue Kernkraftwerke zu bauen" },
+          { "title": "Demokratie-Initiative", "text": "Möglichkeit zur Einbürgerung nach 5 Jahren rechtmäßigem Aufenthalt in der Schweiz" },
+          { "title": "Freihandel", "text": "Freihandelsabkommen mit Malaysia" },
+          { "title": "Mindestlohn", "text": "Anpassung der Regelung zum Mindestlohn: Aktuell sind kantonale Mindestlöhne Gesetz und haben Vorrang vor Mindestlöhnen aus Gesamtarbeitsverträgen. Das soll sich ändern." }
+        ]
+      },
+      "maxPoints": 1, "scoringHint": "1 Punkt für ein richtig genanntes Thema."
+    },
+    {
+      "id": "06", "category": "politik", "title": "Nächste Wahlen", "type": "number",
+      "question": "Wann wird in der Schweiz das nächste Mal gewählt?",
+      "answer": { "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
+      "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum, ½ für den richtigen Monat."
+    },
+    {
+      "id": "07", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
+      "question": "Ordnet die Parteien den Ergebnissen der Nationalratswahlen zu.",
+      "questionImage": "slides/q07-quiz.png",
+      "screenVisual": { "kind": "chips", "items": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)"] },
+      "answer": {
+        "kind": "image", "image": "slides/q07-loesung.png",
+        "legend": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)", "Sonstige"]
+      },
+      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig zugeordnete Partei."
+    },
+    {
+      "id": "08", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
+      "question": "Welcher Anteil des Schweizer BIP kommt aus der Landwirtschaft?",
+      "answer": { "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "09", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
+      "question": "Welche sind die 5 größten öffentlich gehandelten Unternehmen der Schweiz (nach Marktkapitalisierung)?",
+      "questionImage": "slides/q09-quiz.png",
+      "screenVisual": { "kind": "none" },
+      "answer": { "kind": "image", "image": "slides/q09-loesung.png" },
+      "maxPoints": 5, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen."
+    },
+    {
+      "id": "10", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
+      "question": "Coop ist der führende Lebensmittelhändler der Schweiz und erwirtschaftete 2025 einen Umsatz von 35 Mrd. CHF. Wie viel Umsatz machte Migros, die Nummer zwei, im selben Jahr?",
+      "questionVisual": { "kind": "compare", "items": [["Coop", "35 Mrd. CHF"], ["Migros", "?"]] },
+      "answer": { "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "11", "category": "kultur", "title": "Wo kommt der Gruyère her?", "type": "image", "printSheet": true,
+      "question": "Zeichnet auf der Karte ein, woher Gruyère kommt.",
+      "questionImage": "slides/q11-quiz.png",
+      "screenVisual": { "kind": "none" },
+      "answer": { "kind": "image", "image": "slides/q11-loesung.png" },
+      "maxPoints": 1, "scoringHint": "1 Punkt für die richtige Region."
+    }
+  ]
+}

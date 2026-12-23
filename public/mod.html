@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Quiz-Moderator">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="format-detection" content="telephone=no">
+  <title>NYE Quiz – Moderator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23DA291C'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/mod.css">
+</head>
+<body>
+  <header id="status">
+    <div class="st-row">
+      <span id="st-q" class="num">–</span>
+      <span id="st-phase" class="pill">…</span>
+      <span id="st-conn" class="conn" title="Verbindung"></span>
+    </div>
+    <div id="st-title"></div>
+    <div id="st-timer" class="hidden"><div class="tbar"><div class="tfill"></div></div><span class="tclock num"></span></div>
+  </header>
+
+  <div id="offline" class="hidden">Verbindung getrennt – verbinde neu …</div>
+
+  <main id="main"></main>
+
+  <footer id="actions">
+    <div class="secondary">
+      <button id="btn-prev" type="button">‹ Zurück</button>
+      <button id="btn-menu" type="button">☰ Menü</button>
+    </div>
+    <button id="btn-primary" class="primary" type="button">…</button>
+  </footer>
+
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h2 id="sheet-title">Menü</h2><button class="sheet-close" type="button" data-close>Fertig</button></div>
+    <div id="sheet-body" class="sheet-body"></div>
+  </div>
+
+  <div id="pin-screen" class="hidden">
+    <div class="pin-box">
+      <div class="mark" aria-hidden="true"></div>
+      <h1>Moderator</h1>
+      <p>PIN eingeben (steht im Terminal am Quiz-Computer)</p>
+      <input id="pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="one-time-code" placeholder="••••">
+      <button id="pin-ok" class="primary" type="button">Verbinden</button>
+      <p id="pin-err" class="err hidden">Falsche PIN</p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/mod.js"></script>
+</body>
+</html>
