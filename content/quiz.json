@@ -3,32 +3,97 @@
   "subtitle": "Silvester 2026",
   "defaultCountdownSeconds": 60,
   "categories": [
-    { "id": "politik", "title": "Politik und Gesellschaft", "subtitle": "Fragen 1 bis 7" },
-    { "id": "wirtschaft", "title": "Wirtschaft", "subtitle": "Fragen 8 bis 10" },
-    { "id": "kultur", "title": "Kultur und Kulinarik", "subtitle": "Frage 11" }
+    { "id": "kultur", "title": "Geographie und Kultur", "subtitle": "Fragen 1 bis 6" },
+    { "id": "politik", "title": "Politik", "subtitle": "Fragen 7 bis 11" },
+    { "id": "wirtschaft", "title": "Wirtschaft", "subtitle": "Fragen 12 bis 15" }
   ],
   "questions": [
     {
-      "id": "01", "category": "politik", "title": "Kantone", "type": "number",
-      "question": "Wie viele Kantone hat die Schweiz?",
-      "answer": { "value": "26", "caption": "Kantone" },
-      "maxPoints": 1, "scoringHint": "1 Punkt für 26."
-    },
-    {
-      "id": "02", "category": "politik", "title": "Landessprachen", "type": "number",
+      "id": "01", "category": "kultur", "title": "Landessprachen", "type": "number",
       "question": "Die Schweiz hat vier Landessprachen: Deutsch, Französisch, Italienisch und Rätoromanisch. Welcher Anteil der Schweizer Bevölkerung gibt Deutsch als Hauptsprache an?",
       "questionVisual": { "kind": "chips", "items": ["Deutsch", "Französisch", "Italienisch", "Rätoromanisch"], "placeholder": "? %", "highlight": ["Deutsch"] },
       "answer": { "value": "61 %", "caption": "der Bevölkerung geben Deutsch als Hauptsprache an" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
-      "id": "03", "category": "politik", "title": "Direkte Demokratie", "type": "number",
+      "id": "02", "category": "kultur", "title": "Kantone", "type": "number",
+      "question": "Wie viele Kantone hat die Schweiz?",
+      "answer": { "value": "26", "caption": "Kantone" },
+      "maxPoints": 1, "scoringHint": "1 Punkt für 26."
+    },
+    {
+      "id": "03", "category": "kultur", "title": "Wo kommt der Gruyère her?", "type": "image", "printSheet": true,
+      "question": "Zeichnet auf der Karte ein, woher Gruyère kommt.",
+      "questionImage": "slides/q11-quiz.png",
+      "screenVisual": { "kind": "none" },
+      "answer": { "kind": "image", "image": "slides/q11-loesung.png" },
+      "maxPoints": 1, "scoringHint": "1 Punkt für die richtige Region."
+    },
+    {
+      "id": "04", "category": "kultur", "title": "Käsekonsum", "type": "number",
+      "question": "Wie viel Käse wird jährlich pro Kopf in der Schweiz konsumiert? Zum Vergleich: In Frankreich sind es 27,4 kg, in Deutschland 25,4 kg.",
+      "questionVisual": { "kind": "compare", "items": [["Frankreich", "27,4 kg"], ["Deutschland", "25,4 kg"], ["Schweiz", "?"]] },
+      "answer": { "value": "23,7 kg", "caption": "Käse pro Kopf und Jahr in der Schweiz (2025)" },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "05", "category": "kultur", "title": "Schweizerdeutsch", "type": "number",
+      "question": "Was bedeutet das schweizerdeutsche Wort «Poschtiwägeli»?",
+      "questionVisual": { "kind": "word", "text": "Poschtiwägeli" },
+      "answer": { "value": "Einkaufswagen", "caption": "«Poschtiwägeli» heißt Einkaufswagen" },
+      "maxPoints": 1, "scoringHint": "1 Punkt für „Einkaufswagen“."
+    },
+    {
+      "id": "06", "category": "kultur", "title": "Olympia Paris 2024", "type": "number",
+      "question": "Wie viele Medaillen hat die Schweiz bei der Sommerolympiade in Paris (2024) gewonnen? Zum Vergleich: Frankreich hat 64 Medaillen gewonnen, Deutschland 33.",
+      "questionVisual": { "kind": "compare", "items": [["Frankreich", "64"], ["Deutschland", "33"], ["Schweiz", "?"]] },
+      "answer": {
+        "value": "8", "caption": "Medaillen für die Schweiz in Paris 2024",
+        "info": "1 × Gold (Kleinkaliberschießen), 2 × Silber (Triathlon, Reiten), 5 × Bronze (Luftgewehrschießen, Schwimmen, Rudern, BMX-Rennen, Beachvolleyball)."
+      },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "07", "category": "politik", "title": "Nächste Wahlen", "type": "number",
+      "question": "Wann wird in der Schweiz das nächste Mal gewählt?",
+      "answer": { "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
+      "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum, ½ für den richtigen Monat."
+    },
+    {
+      "id": "08", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
+      "question": "Ordnet die Parteien den Ergebnissen der Nationalratswahlen zu.",
+      "questionImage": "slides/q07-quiz.png",
+      "screenVisual": { "kind": "chips", "items": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)"] },
+      "answer": {
+        "kind": "image", "image": "slides/q07-loesung.png",
+        "legend": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)", "Sonstige"]
+      },
+      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig zugeordnete Partei."
+    },
+    {
+      "id": "09", "category": "politik", "title": "Direkte Demokratie", "type": "number",
       "question": "Als Beispiel für direkte Demokratie stimmt die Bevölkerung zu zahlreichen Themen ab. Über wie viele eidgenössische Vorlagen stimmte die Schweiz 2026 ab?",
       "answer": { "value": "12", "caption": "eidgenössische Vorlagen im Jahr 2026" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
-      "id": "04", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
+      "id": "10", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
+      "question": "Bei der nächsten eidgenössischen Volksabstimmung am Sonntag, 28. Februar 2027, stehen 5 Themen zur Abstimmung. Nennt eines.",
+      "questionVisual": { "kind": "placeholders", "count": 5 },
+      "answer": {
+        "kind": "list",
+        "items": [
+          { "title": "Stopfleber", "text": "Importverbot für Stopfleber" },
+          { "title": "Kernenergiegesetz", "text": "Änderung des Kernenergiegesetzes: Aufhebung des Verbots, neue Kernkraftwerke zu bauen" },
+          { "title": "Demokratie-Initiative", "text": "Möglichkeit zur Einbürgerung nach 5 Jahren rechtmäßigem Aufenthalt in der Schweiz" },
+          { "title": "Freihandel", "text": "Freihandelsabkommen mit Malaysia" },
+          { "title": "Mindestlohn", "text": "Anpassung der Regelung zum Mindestlohn: Aktuell sind kantonale Mindestlöhne Gesetz und haben Vorrang vor Mindestlöhnen aus Gesamtarbeitsverträgen. Das soll sich ändern." }
+        ]
+      },
+      "maxPoints": 1, "scoringHint": "1 Punkt für ein richtig genanntes Thema."
+    },
+    {
+      "id": "11", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
       "question": "Welche der vier eidgenössischen Vorlagen wurden angenommen, welche abgelehnt, und welche ist frei erfunden? Extrapunkte gibt es für das richtige Jahr.",
       "screenVisual": {
         "kind": "explain",
@@ -57,66 +122,35 @@
       "maxPoints": 8, "scoringHint": "Vorschlag: 1 Punkt je richtig echt/erfunden + angenommen/abgelehnt, Extrapunkt je richtiges Jahr."
     },
     {
-      "id": "05", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
-      "question": "Bei der nächsten eidgenössischen Volksabstimmung am Sonntag, 28. Februar 2027, stehen 5 Themen zur Abstimmung. Nennt eines.",
-      "questionVisual": { "kind": "placeholders", "count": 5 },
+      "id": "12", "category": "wirtschaft", "title": "Wirtschaftswachstum", "type": "number",
+      "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet?",
+      "screenVisual": { "kind": "none" },
       "answer": {
-        "kind": "list",
-        "items": [
-          { "title": "Stopfleber", "text": "Importverbot für Stopfleber" },
-          { "title": "Kernenergiegesetz", "text": "Änderung des Kernenergiegesetzes: Aufhebung des Verbots, neue Kernkraftwerke zu bauen" },
-          { "title": "Demokratie-Initiative", "text": "Möglichkeit zur Einbürgerung nach 5 Jahren rechtmäßigem Aufenthalt in der Schweiz" },
-          { "title": "Freihandel", "text": "Freihandelsabkommen mit Malaysia" },
-          { "title": "Mindestlohn", "text": "Anpassung der Regelung zum Mindestlohn: Aktuell sind kantonale Mindestlöhne Gesetz und haben Vorrang vor Mindestlöhnen aus Gesamtarbeitsverträgen. Das soll sich ändern." }
-        ]
+        "value": "1,8 %", "caption": "BIP-Wachstum 2026, bereinigt um Sportveranstaltungen (unbereinigt: 2,2 %)",
+        "info": "Quelle: KOF Konjunkturforschungsstelle, 16.12.2026."
       },
-      "maxPoints": 1, "scoringHint": "1 Punkt für ein richtig genanntes Thema."
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag; 1,8 % oder 2,2 % gelten beide als Referenz)."
     },
     {
-      "id": "06", "category": "politik", "title": "Nächste Wahlen", "type": "number",
-      "question": "Wann wird in der Schweiz das nächste Mal gewählt?",
-      "answer": { "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
-      "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum, ½ für den richtigen Monat."
-    },
-    {
-      "id": "07", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
-      "question": "Ordnet die Parteien den Ergebnissen der Nationalratswahlen zu.",
-      "questionImage": "slides/q07-quiz.png",
-      "screenVisual": { "kind": "chips", "items": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)"] },
-      "answer": {
-        "kind": "image", "image": "slides/q07-loesung.png",
-        "legend": ["SVP (CSU/AFD)", "SP (SPD)", "FDP (FDP)", "Die Mitte (CDU/CSU)", "GPS (Die Grünen)", "GLP (FDP/Grün)", "Sonstige"]
-      },
-      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig zugeordnete Partei."
-    },
-    {
-      "id": "08", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
+      "id": "13", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
       "question": "Welcher Anteil des Schweizer BIP kommt aus der Landwirtschaft?",
       "answer": { "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
-      "id": "09", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
+      "id": "14", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
       "question": "Welche sind die 5 größten öffentlich gehandelten Unternehmen der Schweiz (nach Marktkapitalisierung)?",
       "questionImage": "slides/q09-quiz.png",
       "screenVisual": { "kind": "none" },
       "answer": { "kind": "image", "image": "slides/q09-loesung.png" },
-      "maxPoints": 5, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen."
+      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen, 1 Extrapunkt für die komplett richtige Reihenfolge (Roche, Novartis, Nestlé, ABB, UBS)."
     },
     {
-      "id": "10", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
+      "id": "15", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
       "question": "Coop ist der führende Lebensmittelhändler der Schweiz und erwirtschaftete 2025 einen Umsatz von 35 Mrd. CHF. Wie viel Umsatz machte Migros, die Nummer zwei, im selben Jahr?",
       "questionVisual": { "kind": "compare", "items": [["Coop", "35 Mrd. CHF"], ["Migros", "?"]] },
       "answer": { "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
-    },
-    {
-      "id": "11", "category": "kultur", "title": "Wo kommt der Gruyère her?", "type": "image", "printSheet": true,
-      "question": "Zeichnet auf der Karte ein, woher Gruyère kommt.",
-      "questionImage": "slides/q11-quiz.png",
-      "screenVisual": { "kind": "none" },
-      "answer": { "kind": "image", "image": "slides/q11-loesung.png" },
-      "maxPoints": 1, "scoringHint": "1 Punkt für die richtige Region."
     }
   ]
 }

@@ -63,6 +63,7 @@ body.idle { cursor: none; }
 .qbody.text-only { justify-content: center; padding-bottom: 1.2em; }
 .qbody.text-only .qvis { display: none; }
 .qbody.text-only .qtext { font-weight: 550; max-width: 24em; }
+.qv-word { font-size: 2.6em; font-weight: 800; color: var(--accent); letter-spacing: -.02em; font-style: italic; }
 .qv-placeholder { font-size: 2.4em; font-weight: 750; color: var(--accent); }
 
 .qv-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7em; width: 100%; }

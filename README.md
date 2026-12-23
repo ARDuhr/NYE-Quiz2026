@@ -125,12 +125,14 @@ Pro Frage:
 
 Neue Kategorie: in `categories` ergänzen. Vor der ersten Frage einer neuen Kategorie erscheint automatisch die Titelkarte.
 
-## Bilder (Fragen 07, 09, 11)
+## Bilder (Fragen 03, 08, 14)
 
 Die PNGs liegen bereits in `public/slides/` (aus dem Google-Slides-Deck, 1600 px breit). Die Kopfzeile der Folie
 („07. QUIZ“ + Titel + Linie) wird beim Anzeigen automatisch abgeschnitten, weil die App ihren eigenen Titel zeigt.
 Fehlt ein Bild, erscheint ein Platzhalter mit dem Dateinamen – die App bricht nie ab.
-Die Legende aus `quiz.json` (Frage 07) wird nur gezeigt, wenn das Lösungsbild fehlt; die Folie enthält sie bereits.
+Die Legende aus `quiz.json` (Parteien-Frage 08) wird nur gezeigt, wenn das Lösungsbild fehlt; die Folie enthält sie bereits.
+
+Die Dateinamen (`q07-…`, `q09-…`, `q11-…`) stammen noch aus der alten Nummerierung und bleiben so; maßgeblich ist der Eintrag in `quiz.json`.
 
 Neu exportieren:
 

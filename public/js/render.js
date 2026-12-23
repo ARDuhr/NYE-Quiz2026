@@ -33,6 +33,8 @@ function visual(v) {
     case 'explain':
       return `<div class="qv-explain">${v.items.map((it) => `<div class="qx">
         <div class="qx-t">${esc(it.title)}</div><div class="qx-d">${esc(it.text)}</div></div>`).join('')}</div>`;
+    case 'word':
+      return `<div class="qv-word">${esc(v.text)}</div>`;
     case 'none':
       return '';
     default:
