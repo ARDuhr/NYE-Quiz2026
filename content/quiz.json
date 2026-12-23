@@ -4,8 +4,8 @@
   "defaultCountdownSeconds": 60,
   "categories": [
     { "id": "kultur", "title": "Geographie und Kultur", "subtitle": "Fragen 1 bis 6" },
-    { "id": "politik", "title": "Politik", "subtitle": "Fragen 7 bis 11" },
-    { "id": "wirtschaft", "title": "Wirtschaft", "subtitle": "Fragen 12 bis 15" }
+    { "id": "wirtschaft", "title": "Wirtschaft", "subtitle": "Fragen 7 bis 10" },
+    { "id": "politik", "title": "Politik", "subtitle": "Fragen 11 bis 15" }
   ],
   "questions": [
     {
@@ -60,14 +60,49 @@
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
-      "id": "07", "category": "politik", "title": "Nächste Wahlen", "type": "number",
+      "id": "07", "category": "wirtschaft", "title": "Wirtschaftswachstum", "type": "number",
+      "short": "BIP-Wachstum der Schweiz 2026? (FR +0,2 %, DE +1 %)",
+      "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet? Zum Vergleich: Frankreich erwirtschaftete ein BIP-Wachstum von +0,2 %, Deutschland von +1 %.",
+      "questionVisual": { "kind": "compare", "items": [["Frankreich", "+0,2 %"], ["Deutschland", "+1 %"], ["Schweiz", "?"]] },
+      "answer": { "short": "1,8 % bereinigt um Sportveranstaltungen (2,2 % unbereinigt)",
+        "value": "1,8 %", "caption": "BIP-Wachstum 2026, bereinigt um Sportveranstaltungen (unbereinigt: 2,2 %)",
+        "info": "Quelle: KOF Konjunkturforschungsstelle, 16.12.2026."
+      },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag; 1,8 % oder 2,2 % gelten beide als Referenz)."
+    },
+    {
+      "id": "08", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
+      "short": "Anteil der Landwirtschaft am Schweizer BIP?",
+      "question": "Welcher Anteil des Schweizer BIP kommt aus der Landwirtschaft?",
+      "answer": { "short": "0,7 %", "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "09", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
+      "short": "Top 5 Schweizer Unternehmen nach Marktwert, in Reihenfolge",
+      "question": "Welche sind die 5 größten öffentlich gehandelten Unternehmen der Schweiz (nach Marktkapitalisierung)?",
+      "questionImage": "slides/q09-quiz.png",
+      "screenVisual": { "kind": "none" },
+      "answer": { "short": "1. Roche · 2. Novartis · 3. Nestlé · 4. ABB · 5. UBS", "kind": "image", "image": "slides/q09-loesung.png" },
+      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen, 1 Extrapunkt für die komplett richtige Reihenfolge (Roche, Novartis, Nestlé, ABB, UBS)."
+    },
+    {
+      "id": "10", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
+      "short": "Umsatz Migros 2025? (Coop 35 Mrd. CHF)",
+      "question": "Coop ist der führende Lebensmittelhändler der Schweiz und erwirtschaftete 2025 einen Umsatz von 35 Mrd. CHF. Wie viel Umsatz machte Migros, die Nummer zwei, im selben Jahr?",
+      "questionVisual": { "kind": "compare", "items": [["Coop", "35 Mrd. CHF"], ["Migros", "?"]] },
+      "answer": { "short": "32 Mrd. CHF", "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
+      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
+    },
+    {
+      "id": "11", "category": "politik", "title": "Nächste Wahlen", "type": "number",
       "short": "Wann sind die nächsten eidgenössischen Wahlen?",
       "question": "Wann wird in der Schweiz das nächste Mal gewählt?",
       "answer": { "short": "24. Oktober 2027", "value": "24. Oktober 2027", "caption": "Die nächsten eidgenössischen Wahlen" },
       "maxPoints": 1, "scoringHint": "Vorschlag: 1 Punkt fürs richtige Datum (oder den richtigen Monat)."
     },
     {
-      "id": "08", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
+      "id": "12", "category": "politik", "title": "Ergebnisse der Nationalratswahlen in der Schweiz", "type": "image", "printSheet": true,
       "short": "Parteien den Farben im Diagramm zuordnen",
       "question": "Ordnet die Parteien den Ergebnissen der Nationalratswahlen zu.",
       "questionImage": "slides/q07-quiz.png",
@@ -79,14 +114,14 @@
       "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig zugeordnete Partei."
     },
     {
-      "id": "09", "category": "politik", "title": "Direkte Demokratie", "type": "number",
+      "id": "13", "category": "politik", "title": "Direkte Demokratie", "type": "number",
       "short": "Anzahl eidgenössischer Vorlagen 2026?",
       "question": "Als Beispiel für direkte Demokratie stimmt die Bevölkerung zu zahlreichen Themen ab. Über wie viele eidgenössische Vorlagen stimmte die Schweiz 2026 ab?",
       "answer": { "short": "12", "value": "12", "caption": "eidgenössische Vorlagen im Jahr 2026" },
       "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     },
     {
-      "id": "10", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
+      "id": "14", "category": "politik", "title": "Volksabstimmung am 28. Februar 2027", "type": "list",
       "short": "Ein Thema der Volksabstimmung am 28.2.2027?",
       "question": "Bei der nächsten eidgenössischen Volksabstimmung am Sonntag, 28. Februar 2027, stehen 5 Themen zur Abstimmung. Nennt eines.",
       "questionVisual": { "kind": "placeholders", "count": 5 },
@@ -103,7 +138,7 @@
       "maxPoints": 1, "scoringHint": "1 Punkt für ein richtig genanntes Thema."
     },
     {
-      "id": "11", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
+      "id": "15", "category": "politik", "title": "Echt oder erfunden?", "type": "table", "printSheet": true,
       "short": "Vier Vorlagen: echt/erfunden, angenommen/abgelehnt, Jahr",
       "question": "Welche der vier eidgenössischen Vorlagen wurden angenommen, welche abgelehnt, und welche ist frei erfunden? Extrapunkte gibt es für das richtige Jahr.",
       "screenVisual": {
@@ -131,41 +166,6 @@
         ]
       },
       "maxPoints": 8, "scoringHint": "Vorschlag: 1 Punkt je richtig echt/erfunden + angenommen/abgelehnt, Extrapunkt je richtiges Jahr."
-    },
-    {
-      "id": "12", "category": "wirtschaft", "title": "Wirtschaftswachstum", "type": "number",
-      "short": "BIP-Wachstum der Schweiz 2026? (FR +0,2 %, DE +1 %)",
-      "question": "Wie viel BIP-Wachstum hat die Schweiz 2026 erwirtschaftet? Zum Vergleich: Frankreich erwirtschaftete ein BIP-Wachstum von +0,2 %, Deutschland von +1 %.",
-      "questionVisual": { "kind": "compare", "items": [["Frankreich", "+0,2 %"], ["Deutschland", "+1 %"], ["Schweiz", "?"]] },
-      "answer": { "short": "1,8 % bereinigt um Sportveranstaltungen (2,2 % unbereinigt)",
-        "value": "1,8 %", "caption": "BIP-Wachstum 2026, bereinigt um Sportveranstaltungen (unbereinigt: 2,2 %)",
-        "info": "Quelle: KOF Konjunkturforschungsstelle, 16.12.2026."
-      },
-      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag; 1,8 % oder 2,2 % gelten beide als Referenz)."
-    },
-    {
-      "id": "13", "category": "wirtschaft", "title": "Landwirtschaft", "type": "number",
-      "short": "Anteil der Landwirtschaft am Schweizer BIP?",
-      "question": "Welcher Anteil des Schweizer BIP kommt aus der Landwirtschaft?",
-      "answer": { "short": "0,7 %", "value": "0,7 %", "caption": "des Schweizer BIP kommen aus der Landwirtschaft", "split": [["Landwirtschaft", 0.7, "0,7 %"], ["Industrie & Bau", 25.3, "ca. 25 %"], ["Dienstleistungen", 74, "ca. 74 %"]] },
-      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
-    },
-    {
-      "id": "14", "category": "wirtschaft", "title": "Die 5 größten Schweizer Unternehmen nach Marktkapitalisierung, in Mrd. USD", "type": "image", "printSheet": true,
-      "short": "Top 5 Schweizer Unternehmen nach Marktwert, in Reihenfolge",
-      "question": "Welche sind die 5 größten öffentlich gehandelten Unternehmen der Schweiz (nach Marktkapitalisierung)?",
-      "questionImage": "slides/q09-quiz.png",
-      "screenVisual": { "kind": "none" },
-      "answer": { "short": "1. Roche · 2. Novartis · 3. Nestlé · 4. ABB · 5. UBS", "kind": "image", "image": "slides/q09-loesung.png" },
-      "maxPoints": 6, "scoringHint": "Vorschlag: 1 Punkt je richtig erkanntes Unternehmen, 1 Extrapunkt für die komplett richtige Reihenfolge (Roche, Novartis, Nestlé, ABB, UBS)."
-    },
-    {
-      "id": "15", "category": "wirtschaft", "title": "Detailhandel: Coop vs. Migros", "type": "number",
-      "short": "Umsatz Migros 2025? (Coop 35 Mrd. CHF)",
-      "question": "Coop ist der führende Lebensmittelhändler der Schweiz und erwirtschaftete 2025 einen Umsatz von 35 Mrd. CHF. Wie viel Umsatz machte Migros, die Nummer zwei, im selben Jahr?",
-      "questionVisual": { "kind": "compare", "items": [["Coop", "35 Mrd. CHF"], ["Migros", "?"]] },
-      "answer": { "short": "32 Mrd. CHF", "value": "32 Mrd. CHF", "caption": "Umsatz Migros 2025 (Coop: 35 Mrd. CHF)" },
-      "maxPoints": 1, "scoringHint": "Nächstliegende Schätzung gewinnt (Vorschlag)."
     }
   ]
 }
